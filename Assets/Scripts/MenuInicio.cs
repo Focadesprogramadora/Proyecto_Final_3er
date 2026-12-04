@@ -1,16 +1,14 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MenuInicio : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [Header("Nombre de la escena del Nivel 1")]
+    [SerializeField] private string nombreEscenaNivel1 = "Escenario1";
 
-    // Update is called once per frame
-    void Update()
+    public void Jugar()
     {
-        
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(nombreEscenaNivel1);
     }
 }
