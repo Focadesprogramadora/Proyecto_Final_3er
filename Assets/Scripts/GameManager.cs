@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using TMPro;
 
 public class GameManager : MonoBehaviour
@@ -12,8 +13,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Interfaz (UI)")]
     [SerializeField] private TMP_Text textoVidas;
-
-
+    [SerializeField] private GameObject pantallaPerdiste;
 
     void Awake()
     {
@@ -27,6 +27,9 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         VidasActuales = vidasMaximas;
+        AsignarReferenciasUI();
+        ConectarBotonReintentar();
+        if (pantallaPerdiste != null) pantallaPerdiste.SetActive(false);
         ActualizarUI();
     }
 
@@ -42,20 +45,39 @@ public class GameManager : MonoBehaviour
 
     private void AlCargarEscena(Scene escena, LoadSceneMode modo)
     {
-        // Si no está asignado, intenta buscar un objeto llamado "TextoVidas" en la nueva escena
-        if (textoVidas == null)
-        {
-            GameObject objTexto = GameObject.Find("TextoVidas");
-            if (objTexto != null)
-            {
-                textoVidas = objTexto.GetComponent<TMP_Text>();
-            }
-        }
-
+        AsignarReferenciasUI();
+        ConectarBotonReintentar();
+        if (pantallaPerdiste != null) pantallaPerdiste.SetActive(false);
         ActualizarUI();
     }
 
-    // Para los CARROS: resta vida
+    private void AsignarReferenciasUI()
+    {
+        GameObject objTexto = GameObject.Find("TextoVidas");
+        if (objTexto != null)
+        {
+            textoVidas = objTexto.GetComponent<TMP_Text>();
+        }
+
+        GameObject objPerdiste = GameObject.Find("PerdistePantalla");
+        if (objPerdiste != null)
+        {
+            pantallaPerdiste = objPerdiste;
+        }
+    }
+
+    private void ConectarBotonReintentar()
+    {
+        if (pantallaPerdiste == null) return;
+
+        Button boton = pantallaPerdiste.GetComponentInChildren<Button>(true);
+        if (boton != null)
+        {
+            boton.onClick.RemoveAllListeners();
+            boton.onClick.AddListener(ReintentarNivel);
+        }
+    }
+
     public void RecibirDmg(int cantidad)
     {
         if (VidasActuales <= 0) return;
@@ -68,11 +90,10 @@ public class GameManager : MonoBehaviour
 
         if (VidasActuales == 0)
         {
-            Debug.Log("El jaguar se quedó sin vidas por los carros.");
+            AlQuedarseSinVidas();
         }
     }
 
-    // Para los TRENES: muerte instantánea
     public void MuerteInstantanea()
     {
         if (VidasActuales <= 0) return;
@@ -80,6 +101,31 @@ public class GameManager : MonoBehaviour
         VidasActuales = 0;
         Debug.Log("¡El tren hizo instakill! Vidas restantes: " + VidasActuales);
         ActualizarUI();
+        AlQuedarseSinVidas();
+    }
+
+    private void AlQuedarseSinVidas()
+    {
+        Debug.Log("El jaguar se quedó sin vidas.");
+
+        GameObject jaguar = GameObject.FindGameObjectWithTag("Player");
+        if (jaguar != null)
+        {
+            jaguar.SetActive(false);
+        }
+
+        if (pantallaPerdiste != null)
+        {
+            pantallaPerdiste.SetActive(true);
+        }
+    }
+
+    public void ReintentarNivel()
+    {
+        VidasActuales = vidasMaximas;
+        Time.timeScale = 1f;
+        ActualizarUI();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void ActualizarUI()
