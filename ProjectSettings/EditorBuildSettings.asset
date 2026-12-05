@@ -12,9 +12,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Escenario1.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
-    path: Assets/Scenes/Escenario2.unity
-    guid: dc6bc1a987f789d4d90371adf8dd00cf
-  - enabled: 1
     path: Assets/Scenes/Ganaste_Pantalla.unity
     guid: 4cdd1022ede1c3041914c05ef3cbebf1
   m_configObjects:

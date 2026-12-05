@@ -135,4 +135,12 @@ public class GameManager : MonoBehaviour
             textoVidas.text = "Vidas: " + VidasActuales;
         }
     }
+
+    public void CargarEscena(string nombreEscena)
+    {
+        if (string.IsNullOrEmpty(nombreEscena)) return;
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(nombreEscena);
+    }
 }
