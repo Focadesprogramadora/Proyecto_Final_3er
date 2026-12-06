@@ -92,6 +92,11 @@ public class GameManager : MonoBehaviour
         {
             AlQuedarseSinVidas();
         }
+
+        if (AudioManager.Instancia != null)
+        {
+            AudioManager.Instancia.PlaySFX(AudioManager.Instancia.carroCrash);
+        }
     }
 
     public void MuerteInstantanea()
@@ -102,6 +107,13 @@ public class GameManager : MonoBehaviour
         Debug.Log("¡El tren hizo instakill! Vidas restantes: " + VidasActuales);
         ActualizarUI();
         AlQuedarseSinVidas();
+
+
+        if (AudioManager.Instancia != null)
+        {
+            AudioManager.Instancia.PlaySFX(AudioManager.Instancia.trenesSonido);
+        }
+
     }
 
     private void AlQuedarseSinVidas()
