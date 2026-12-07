@@ -11,7 +11,6 @@ public class SpawnerTren : MonoBehaviour
 
     void Start()
     {
-        // Empieza listo para generar el primer tren al cumplirse el tiempo
         temporizador = tiempoEntreTrenes;
     }
 

@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
-    public static AudioManager Instancia { get; private set; }
+    public static AudioManager Instancia { get; private set; }  // guarda referencia globas para que pueda ser llamado en otro script
 
     [Header("Audio Source")]
     [SerializeField] private AudioSource musicSource;
@@ -16,6 +16,8 @@ public class AudioManager : MonoBehaviour
     public AudioClip carroCrash;
     public AudioClip trenesSonido;
 
+    //Revisa si ya existe otro AudioManager actvo y si no es este mimosmo. S
+    // se destruye el duplicado -- Si ya existe una instancia y no es la misma, destruye esta cosa
     void Awake()
     {
         if (Instancia != null && Instancia != this)

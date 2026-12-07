@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class MenuInicio : MonoBehaviour
 {
-    [Header("Nombre de la escena del Nivel 1")]
+    [Header("Nombre Escena")]
     [SerializeField] private string nombreEscenaNivel1 = "Escenario1";
 
     public void Jugar()

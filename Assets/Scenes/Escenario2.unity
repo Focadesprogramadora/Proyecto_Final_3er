@@ -992,7 +992,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerTren
   TrenPrefab: {fileID: 4753998490481001133, guid: 70d1c8ee76e5e104894908f87dbd3c2d, type: 3}
   puntoAparicion: {fileID: 1134696947}
-  tiempoEntreTrenes: 8
+  tiempoEntreTrenes: 3
 --- !u!1 &1194572153
 GameObject:
   m_ObjectHideFlags: 0
@@ -2524,7 +2524,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerCarro
   CarroPrefab: {fileID: 2090770494929773048, guid: ec7a9178a84685844852902220e280d5, type: 3}
   PuntoAparicion: {fileID: 2036614677}
-  TiempoEntreCarros: 3
+  TiempoEntreCarros: 2
 --- !u!1 &2054679752
 GameObject:
   m_ObjectHideFlags: 0
